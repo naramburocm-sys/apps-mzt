@@ -1,4 +1,4 @@
-const CACHE_NAME = 'activos-pwa-v3';
+const CACHE_NAME = 'activos-pwa-v4';
 const ASSETS = [
   './enf-admin.html',
   './enf-terminal.html',
