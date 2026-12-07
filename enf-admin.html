@@ -349,13 +349,6 @@
             <button type="submit" class="btn" style="flex:2">💾 Guardar reporte</button>
           </div>
 
-          <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <span class="small" id="footerCountLbl" style="margin:0">Reportes en base: 0</span>
-            <div style="display:flex;gap:6px">
-              <button type="button" class="btn g sm" id="btnExportJsonQuick">📤 Base (.json)</button>
-              <button type="button" class="btn g sm" id="btnExportCsvQuick">📥 CSV</button>
-            </div>
-          </div>
         </form>
       </div>
     </main>
@@ -366,12 +359,12 @@
       <p class="sub">Consulta reportes de terminales, importa/descarga la base y gestiona activos</p>
 
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px">
           <div class="lbl" style="margin:0;color:var(--ink)">Base compartida</div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap">
-            <button type="button" class="mini-lnk" id="btnImportJson">📂 Importar base</button>
-            <button type="button" class="mini-lnk" id="btnExportJson">📤 Descargar base</button>
-            <button type="button" class="mini-lnk" id="btnExportCsv">📥 CSV</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn g sm" id="btnImportJson">📂 Importar</button>
+            <button type="button" class="btn g sm" id="btnExportJson">📤 Base (.json)</button>
+            <button type="button" class="btn g sm" id="btnExportCsv">📥 CSV</button>
             <input type="file" id="fileImportJson" accept=".json,application/json" style="display:none" />
           </div>
         </div>
@@ -649,7 +642,6 @@
     function updateCounts() {
       const n = state.reports.length;
       $('countBadge').textContent = `${n} ${n === 1 ? 'reporte' : 'reportes'}`;
-      $('footerCountLbl').textContent = `Reportes en base: ${n}`;
     }
 
     function switchTab(tab) {
@@ -1038,9 +1030,7 @@
       $('btnClearForm').addEventListener('click', resetForm);
       $('reportForm').addEventListener('submit', handleSubmit);
       $('btnExportCsv').addEventListener('click', exportCsv);
-      $('btnExportCsvQuick').addEventListener('click', exportCsv);
       $('btnExportJson').addEventListener('click', exportJsonBase);
-      $('btnExportJsonQuick').addEventListener('click', exportJsonBase);
       $('btnImportJson').addEventListener('click', () => $('fileImportJson').click());
       $('fileImportJson').addEventListener('change', (e) => {
         if (e.target.files && e.target.files[0]) importJsonBase(e.target.files[0]);
