@@ -667,10 +667,11 @@
 
     function loadReports() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const fallbackRaw = raw !== null ? raw : localStorage.getItem(LEGACY_KEY);
+        if (fallbackRaw !== null) {
+          const parsed = JSON.parse(fallbackRaw);
+          if (Array.isArray(parsed)) {
             state.reports = parsed.map((r) => ({
               ...r,
               fotoEtiqueta: r.fotoEtiqueta || makeSampleSvg('ETIQUETA', r.placa || 'SERIE', '#fffdf4', '#f7b500'),
@@ -1131,6 +1132,7 @@
           saveReports();
           updateCounts();
           renderHistory();
+          saveSyncQueue(getSyncQueue().filter((op) => op.dedupeKey !== 'rep_' + id));
           writeWithOfflineQueue({ kind: 'deleteDoc', path: 'reportes_enfriadores/' + id, dedupeKey: 'del_' + id });
           showToast(`Reporte ${id} eliminado`);
         }
@@ -1185,6 +1187,12 @@
               updateCounts();
               if (!$('viewHistory').hidden) renderHistory();
             } else {
+              if (initialSnapshotDone) {
+                state.reports = [];
+                saveReports();
+                updateCounts();
+                if (!$('viewHistory').hidden) renderHistory();
+              }
               initialSnapshotDone = true;
             }
             updateSyncBadge();
